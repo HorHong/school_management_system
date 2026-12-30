@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body class="app"><nav th:replace="~{fragments :: nav('home')}"></nav>
+<main>
+<header><h1>Dashboard</h1><span class="who" sec:authentication="name"></span></header>
+<section class="stats"><div th:each="c : ${counts}"><span th:text="${c.key}"></span><b th:text="${c.value}"></b></div></section>
+<div class="grid">
+<section class="panel wide"><h2>Attendance rate</h2><p class="sub">Present or late, last 10 recorded days</p>
+<div class="cols" th:unless="${trend.isEmpty()}"><div th:each="b : ${trend}"><em th:text="${b.value}"></em><i><s th:style="|height:${b.pct}%|"></s></i><span th:text="${b.label}"></span></div></div>
+<p class="empty" th:if="${trend.isEmpty()}">Record attendance to see the trend.</p></section>
+<section class="panel"><h2>All attendance</h2><p class="sub" th:text="|${marked} records|"></p>
+<div class="donut" th:style="|--v:${rate}|"><b th:text="|${rate}%|"></b></div>
+<ul class="legend"><li th:each="b : ${statuses}"><span th:text="${b.label}"></span><b th:text="${b.value}"></b></li></ul></section>
+<section class="panel wide" sec:authorize="hasRole('ADMIN')"><h2>Fee collections</h2><p class="sub">Payments received, last 6 months</p>
+<div class="money"><div><span>Billed</span><b th:text="${#numbers.formatDecimal(billed,1,'COMMA',2,'POINT')}"></b></div><div><span>Collected</span><b class="good" th:text="${#numbers.formatDecimal(collected,1,'COMMA',2,'POINT')}"></b></div><div><span>Outstanding</span><b class="due" th:text="${#numbers.formatDecimal(outstanding,1,'COMMA',2,'POINT')}"></b></div></div>
+<div class="cols gold"><div th:each="b : ${income}"><em th:text="${b.value}"></em><i><s th:style="|height:${b.pct}%|"></s></i><span th:text="${b.label}"></span></div></div></section>
+<section class="panel"><h2>Students by gender</h2>
+<div class="bar" th:each="b : ${genders}"><span th:text="${b.label}"></span><b th:text="${b.value}"></b><i><s th:style="|width:${b.pct}%|"></s></i></div></section>
+<section class="panel"><h2>Class capacity</h2>
+<div class="bar" th:each="b : ${enrolment}"><span th:text="${b.label}"></span><b th:text="${b.value}"></b><i><s th:style="|width:${b.pct}%|"></s></i></div>
+<p class="empty" th:if="${enrolment.isEmpty()}">No classes yet.</p></section>
+<section class="panel"><h2>Average score by subject</h2>
+<div class="bar" th:each="b : ${subjectScores}"><span th:text="${b.label}"></span><b th:text="${b.value}"></b><i><s th:style="|width:${b.pct}%|"></s></i></div>
+<p class="empty" th:if="${subjectScores.isEmpty()}">Enter marks to see averages.</p></section>
+<section class="panel"><h2>Recent registrations</h2>
+<ul><li th:each="s : ${recent}" th:text="${s}"></li></ul>
+<p class="empty" th:if="${recent.isEmpty()}">No students yet. Add one from the Students page.</p></section>
+</div></main></body></html>

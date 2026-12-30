@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Khmer:wght@400;600&amp;display=swap">
+<title th:text="${title} + ' · School Management'">School Management</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<nav th:fragment="nav(active)" class="side">
+<strong><i aria-hidden="true">S</i> School Management</strong>
+<input type="checkbox" id="menu"><label for="menu">Menu</label>
+<div>
+<a th:href="@{/}" th:classappend="${active == 'home'} ? 'on'">Dashboard</a>
+<p sec:authorize="hasAnyRole('ADMIN','TEACHER')">People</p>
+<a th:href="@{/m/students}" th:classappend="${active == 'students'} ? 'on'" sec:authorize="hasAnyRole('ADMIN','TEACHER')">Students</a>
+<a th:href="@{/m/teachers}" th:classappend="${active == 'teachers'} ? 'on'" sec:authorize="hasAnyRole('ADMIN')">Teachers</a>
+<p sec:authorize="hasAnyRole('ADMIN','TEACHER')">Academics</p>
+<a th:href="@{/m/classes}" th:classappend="${active == 'classes'} ? 'on'" sec:authorize="hasAnyRole('ADMIN')">Classes</a>
+<a th:href="@{/m/subjects}" th:classappend="${active == 'subjects'} ? 'on'" sec:authorize="hasAnyRole('ADMIN')">Subjects</a>
+<a th:href="@{/m/attendance}" th:classappend="${active == 'attendance'} ? 'on'" sec:authorize="hasAnyRole('ADMIN','TEACHER')">Attendance</a>
+<a th:href="@{/m/examinations}" th:classappend="${active == 'examinations'} ? 'on'" sec:authorize="hasAnyRole('ADMIN','TEACHER')">Examinations</a>
+<a th:href="@{/m/marks}" th:classappend="${active == 'marks'} ? 'on'" sec:authorize="hasAnyRole('ADMIN','TEACHER')">Marks</a>
+<p sec:authorize="hasAnyRole('ADMIN')">Finance</p>
+<a th:href="@{/m/fees}" th:classappend="${active == 'fees'} ? 'on'" sec:authorize="hasAnyRole('ADMIN')">Fees</a>
+<a th:href="@{/m/payments}" th:classappend="${active == 'payments'} ? 'on'" sec:authorize="hasAnyRole('ADMIN')">Payments</a>
+<a th:href="@{/reports}" th:classappend="${active == 'reports'} ? 'on'" sec:authorize="hasAnyRole('ADMIN')">Reports</a>
+<a th:href="@{/password}" th:classappend="${active == 'password'} ? 'on'">Change password</a>
+<form th:action="@{/logout}" method="post"><button class="btn quiet">Sign out</button></form>
+</div></nav>
+</body></html>

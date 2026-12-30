@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Reports')}"></head>
+<body class="app"><nav th:replace="~{fragments :: nav('reports')}"></nav>
+<main>
+<header><h1>Reports</h1><button class="btn" onclick="print()">Print</button></header>
+<section class="panel"><h2>Exam results</h2><div class="scroll"><table><thead><tr><th>Exam</th><th>Student</th><th>Total</th><th>Average</th><th>Grade</th></tr></thead>
+<tbody><tr th:each="r : ${results}"><td th:text="${r.exam}"></td><td th:text="${r.student}"></td><td th:text="${r.total}"></td><td th:text="${r.average}"></td><td th:text="${r.grade}"></td></tr></tbody></table></div>
+<p class="empty" th:if="${results.isEmpty()}">No marks entered yet.</p></section>
+<section class="panel"><h2>Fee balances</h2><div class="scroll"><table><thead><tr><th>Fee</th><th>Amount</th><th>Paid</th><th>Outstanding</th></tr></thead>
+<tbody><tr th:each="b : ${balances}"><td th:text="${b.fee}"></td><td th:text="${b.amount}"></td><td th:text="${b.paid}"></td><td th:text="${b.due}"></td></tr></tbody></table></div>
+<p class="empty" th:if="${balances.isEmpty()}">No fees recorded yet.</p></section>
+</main></body></html>

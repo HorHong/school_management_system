@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head(${m.title})}"></head>
+<body class="app"><nav th:replace="~{fragments :: nav(${key})}"></nav>
+<main>
+<header><h1 th:text="${(id == null ? 'Add to ' : 'Edit in ') + m.title}"></h1></header>
+<div class="note bad" th:each="e : ${errors}" th:text="${e}"></div>
+<form th:action="@{/m/{k}/save(k=${key})}" method="post" class="panel fields">
+<input type="hidden" name="id" th:value="${id}">
+<label th:each="i : ${inputs}"><span th:text="${i.label + (i.required ? ' *' : '')}"></span>
+<select th:if="${i.type == 'select'}" th:name="${i.name}" th:required="${i.required}"><option value="">Choose one</option><option th:each="o : ${i.options}" th:value="${o.key}" th:text="${o.value}" th:selected="${o.key == i.value}"></option></select>
+<input th:unless="${i.type == 'select'}" th:type="${i.type}" th:name="${i.name}" th:value="${i.value}" th:required="${i.required}" step="any"></label>
+<div class="row"><button class="btn">Save record</button><a class="btn quiet" th:href="@{/m/{k}(k=${key})}">Cancel</a></div></form>
+</main></body></html>

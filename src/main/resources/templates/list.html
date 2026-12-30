@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head(${m.title})}"></head>
+<body class="app"><nav th:replace="~{fragments :: nav(${key})}"></nav>
+<main>
+<header><h1 th:text="${m.title}"></h1><a class="btn" th:href="@{/m/{k}/form(k=${key})}">Add record</a></header>
+<div class="note ok" th:if="${param.saved != null}">Record saved.</div>
+<div class="note ok" th:if="${param.deleted != null}">Record deleted.</div>
+<div class="note bad" th:if="${param.duplicate != null}">Not saved. That ID, code or entry already exists.</div>
+<div class="note bad" th:if="${param.used != null}">Not deleted. Other records still use this one.</div>
+<section class="panel"><form class="search"><input name="q" th:value="${q}" aria-label="Search" placeholder="Search by name, ID or date (yyyy-mm-dd)"><button class="btn quiet">Search</button></form>
+<div class="scroll"><table><thead><tr><th th:each="l : ${labels}" th:text="${l}"></th><th>Actions</th></tr></thead>
+<tbody><tr th:each="r : ${rows}"><td th:each="c : ${r.cells}"><span th:text="${c}" th:classappend="${c != null and #lists.contains({'PRESENT','ABSENT','LATE','EXCUSED','PAID','PARTIAL','UNPAID'}, c.toString())} ? 'tag ' + ${c.toString().toLowerCase()}"></span></td>
+<td class="actions"><a th:href="@{/m/{k}/form(k=${key},id=${r.id})}">Edit</a>
+<form th:action="@{/m/{k}/delete(k=${key})}" method="post" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="id" th:value="${r.id}"><button class="link">Delete</button></form></td></tr></tbody></table></div>
+<p class="empty" th:if="${rows.isEmpty()}">No records found.</p>
+<footer><span th:text="${total} + ' records'"></span><span class="pages"><a th:each="i : ${#numbers.sequence(0, pages - 1)}" th:href="@{/m/{k}(k=${key},q=${q},page=${i})}" th:classappend="${i == page} ? 'on'" th:text="${i + 1}"></a></span></footer></section>
+</main></body></html>
